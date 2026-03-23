@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suci Rahmawati — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0e0e;
+  --surface: #161616;
+  --border: #2a2a2a;
+  --text: #e8e2d9;
+  --muted: #6b6560;
+  --copper: #b87333;
+  --copper-light: #d4956a;
+  --cream: #f0ead8;
+  --white: #faf8f4;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--copper); border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9999;
+  transition: transform 0.15s ease;
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid var(--copper); border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.08s ease; opacity: 0.5;
+}
+body::after {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1000;
+}
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; justify-content:space-between; align-items:center;
+  padding: 24px 48px;
+  background: linear-gradient(to bottom, rgba(14,14,14,0.97), transparent);
+}
+.nav-logo { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--copper); text-transform:uppercase; }
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+.nav-links a:hover { color:var(--copper-light); }
+
+/* HERO */
+#hero { min-height:100vh; display:grid; grid-template-rows:1fr auto; padding:0 48px 48px; position:relative; overflow:hidden; }
+.hero-bg-text {
+  position:absolute; top:50%; left:-20px; transform:translateY(-50%);
+  font-family:'Playfair Display',serif; font-size:clamp(140px,22vw,300px); font-weight:900;
+  color:transparent; -webkit-text-stroke:1px rgba(184,115,51,0.06);
+  line-height:1; pointer-events:none; user-select:none; white-space:nowrap;
+}
+.hero-content { display:flex; flex-direction:column; justify-content:flex-end; padding-top:120px; padding-bottom:40px; position:relative; z-index:2; }
+.hero-issue {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:4px; color:var(--copper);
+  text-transform:uppercase; margin-bottom:28px; display:flex; align-items:center; gap:16px;
+  opacity:0; animation:fadeInUp 0.8s 0.1s ease forwards;
+}
+.hero-issue::before { content:''; width:40px; height:1px; background:var(--copper); }
+.hero-name {
+  font-family:'Playfair Display',serif; font-size:clamp(52px,9vw,128px); font-weight:900;
+  line-height:0.92; letter-spacing:-2px; color:var(--white);
+  opacity:0; animation:fadeInUp 0.8s 0.25s ease forwards;
+}
+.hero-name em { font-style:italic; color:var(--copper-light); }
+.hero-tagline {
+  margin-top:28px; font-size:clamp(15px,2vw,20px); font-weight:300; font-style:italic;
+  color:var(--muted); max-width:540px; line-height:1.7;
+  opacity:0; animation:fadeInUp 0.8s 0.4s ease forwards;
+}
+.hero-bottom { display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid var(--border); padding-top:24px; position:relative; z-index:2; }
+.hero-location { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); }
+.hero-scroll { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--copper); animation:scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ABOUT */
+#about { padding:120px 48px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; border-top:1px solid var(--border); }
+.about-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:4px; color:var(--copper); text-transform:uppercase; margin-bottom:32px; }
+.about-headline { font-family:'Playfair Display',serif; font-size:clamp(30px,4vw,52px); font-weight:700; line-height:1.1; letter-spacing:-0.5px; color:var(--white); }
+.about-headline em { font-style:italic; color:var(--copper-light); }
+.about-right { padding-top:52px; }
+.about-text { font-size:17px; font-weight:300; line-height:1.9; color:#a09a92; margin-bottom:24px; }
+.about-text strong { color:var(--cream); font-weight:600; }
+.about-stats { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:36px; border-top:1px solid var(--border); padding-top:32px; }
+.about-stat-num { font-family:'Playfair Display',serif; font-size:38px; font-weight:700; color:var(--copper); line-height:1; margin-bottom:4px; }
+.about-stat-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; }
+
+/* SKILLS */
+#skills { padding:100px 48px; border-top:1px solid var(--border); }
+.skills-header { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:48px; }
+.skills-title { font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,52px); font-weight:900; color:var(--white); letter-spacing:-1px; }
+.skills-count { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--muted); }
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.skill-item { background:var(--surface); border:1px solid var(--border); padding:28px; transition:background 0.2s,border-color 0.2s; position:relative; overflow:hidden; }
+.skill-item::before { content:''; position:absolute; top:0; left:0; width:3px; height:0; background:var(--copper); transition:height 0.3s ease; }
+.skill-item:hover { background:#1c1c1c; border-color:#3a3a3a; }
+.skill-item:hover::before { height:100%; }
+.skill-icon { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; color:var(--copper); text-transform:uppercase; margin-bottom:10px; }
+.skill-name { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--white); margin-bottom:8px; }
+.skill-desc { font-size:14px; font-weight:300; color:var(--muted); line-height:1.7; }
+.skill-bar-wrap { margin-top:18px; height:2px; background:var(--border); }
+.skill-bar { height:100%; background:linear-gradient(90deg,var(--copper),var(--copper-light)); width:0%; transition:width 1.2s cubic-bezier(0.4,0,0.2,1); }
+
+/* EXPERIENCE */
+#experience { padding:100px 48px; border-top:1px solid var(--border); }
+.exp-title { font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,52px); font-weight:900; color:var(--white); letter-spacing:-1px; margin-bottom:60px; }
+.exp-list { display:flex; flex-direction:column; }
+.exp-item { display:grid; grid-template-columns:220px 1fr; gap:48px; padding:44px 0; border-bottom:1px solid var(--border); position:relative; }
+.exp-item::after { content:''; position:absolute; bottom:-1px; left:0; width:0; height:1px; background:var(--copper); transition:width 0.5s ease; }
+.exp-item:hover::after { width:100%; }
+.exp-year { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2px; color:var(--copper); margin-bottom:6px; }
+.exp-company { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:1px; color:var(--muted); line-height:1.7; }
+.exp-role { font-family:'Playfair Display',serif; font-size:clamp(20px,2.5vw,28px); font-weight:700; color:var(--white); margin-bottom:12px; letter-spacing:-0.3px; }
+.exp-desc { font-size:15px; font-weight:300; color:#857f78; line-height:1.85; margin-bottom:16px; }
+.exp-highlights { list-style:none; display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+.exp-highlights li { font-size:14px; font-weight:300; color:#9a9390; line-height:1.6; padding-left:18px; position:relative; }
+.exp-highlights li::before { content:'▸'; position:absolute; left:0; color:var(--copper); font-size:10px; top:3px; }
+.exp-tags { display:flex; flex-wrap:wrap; gap:8px; }
+.exp-tag { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--copper); border:1px solid rgba(184,115,51,0.25); padding:4px 10px; }
+
+/* EDUCATION */
+#education { padding:100px 48px; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.section-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:4px; color:var(--copper); text-transform:uppercase; margin-bottom:32px; }
+.edu-title { font-family:'Playfair Display',serif; font-size:clamp(26px,3.5vw,44px); font-weight:900; color:var(--white); letter-spacing:-1px; line-height:1.1; margin-bottom:32px; }
+.edu-cards { display:flex; flex-direction:column; gap:2px; }
+.edu-card { background:var(--surface); border:1px solid var(--border); padding:24px 28px; transition:border-color 0.2s; }
+.edu-card:hover { border-color:var(--copper); }
+.edu-degree { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--white); margin-bottom:5px; }
+.edu-school { font-size:13px; font-weight:300; color:var(--muted); font-style:italic; margin-bottom:8px; }
+.edu-gpa { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--copper); }
+.cert-item { border-bottom:1px solid var(--border); padding:18px 0; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.cert-item:last-child { border-bottom:none; }
+.cert-name { font-size:15px; font-weight:400; color:var(--text); }
+.cert-badge { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--copper); border:1px solid rgba(184,115,51,0.3); padding:3px 8px; white-space:nowrap; }
+
+/* CONTACT */
+#contact { padding:120px 48px 80px; border-top:1px solid var(--border); text-align:center; position:relative; overflow:hidden; }
+.contact-bg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Playfair Display',serif; font-size:clamp(80px,16vw,220px); font-weight:900; color:transparent; -webkit-text-stroke:1px rgba(184,115,51,0.04); pointer-events:none; user-select:none; white-space:nowrap; }
+.contact-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:4px; color:var(--copper); text-transform:uppercase; margin-bottom:24px; position:relative; z-index:2; }
+.contact-headline { font-family:'Playfair Display',serif; font-size:clamp(36px,6vw,80px); font-weight:900; color:var(--white); letter-spacing:-2px; line-height:1; margin-bottom:16px; position:relative; z-index:2; }
+.contact-headline em { font-style:italic; color:var(--copper-light); }
+.contact-sub { font-size:17px; font-weight:300; font-style:italic; color:var(--muted); margin-bottom:48px; position:relative; z-index:2; }
+.contact-links { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; position:relative; z-index:2; }
+.contact-link { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--text); text-decoration:none; border:1px solid var(--border); padding:14px 28px; transition:all 0.2s; }
+.contact-link:hover { background:var(--copper); border-color:var(--copper); color:var(--bg); }
+.contact-link.primary { background:var(--copper); border-color:var(--copper); color:var(--bg); }
+.contact-link.primary:hover { background:var(--copper-light); border-color:var(--copper-light); }
+
+/* FOOTER */
+footer { padding:28px 48px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.footer-copy { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); }
+.footer-made { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:rgba(184,115,51,0.4); }
+
+/* ANIMATIONS */
+@keyframes fadeInUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.reveal { opacity:0; transform:translateY(22px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVE */
+@media(max-width:900px){ .skills-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:680px){
+  nav{padding:20px 24px;} .nav-links{display:none;}
+  #hero,#about,#skills,#experience,#education,#contact,footer{padding-left:24px;padding-right:24px;}
+  #about,#education{grid-template-columns:1fr;gap:40px;padding-top:60px;padding-bottom:60px;}
+  .skills-grid{grid-template-columns:1fr;}
+  .exp-item{grid-template-columns:1fr;gap:8px;}
+  .contact-links{flex-direction:column;align-items:center;}
+  .about-right{padding-top:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">Suci Rahmawati</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">CYRA</div>
+  <div class="hero-content">
+    <div class="hero-issue">Sales &amp; Finance Support · FMCG · Distributor Operations</div>
+    <h1 class="hero-name">Suci<br><em>Rahmawati</em></h1>
+    <p class="hero-tagline">5+ years bridging financial precision with operational excellence — from SAP-driven sales orders to multi-regional distributor reporting.</p>
+  </div>
+  <div class="hero-bottom">
+    <span class="hero-location">📍 Klari, Karawang — Indonesia</span>
+    <span class="hero-scroll">Scroll to explore ↓</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal">
+    <div class="about-label">Profile</div>
+    <h2 class="about-headline">Results-driven.<br><em>Numbers with</em><br>purpose.</h2>
+  </div>
+  <div class="about-right reveal">
+    <p class="about-text">A <strong>Sales &amp; Finance Support professional</strong> with 5+ years across FMCG distribution, tax administration, and corporate accounting. Proven track record managing end-to-end sales operations, distributor contract cycles, and multi-regional financial reporting.</p>
+    <p class="about-text">Proficient in <strong>SAP Business ERP</strong>, Microsoft Excel (Advanced), and the Accurate Accounting System. Currently completing S1 Accounting at Universitas Terbuka — combining academic rigor with hands-on operational experience.</p>
+    <div class="about-stats">
+      <div><div class="about-stat-num">5+</div><div class="about-stat-label">Years Experience</div></div>
+      <div><div class="about-stat-num">3.72</div><div class="about-stat-label">GPA — D3 Accounting</div></div>
+      <div><div class="about-stat-num">5</div><div class="about-stat-label">Regional Territories</div></div>
+      <div><div class="about-stat-num">3</div><div class="about-stat-label">ERP &amp; Finance Tools</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-header reveal">
+    <h2 class="skills-title">Core <em style="font-style:italic;color:var(--copper-light)">Skills</em></h2>
+    <span class="skills-count">06 Competencies</span>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-item reveal">
+      <div class="skill-icon">01 · ERP</div>
+      <div class="skill-name">SAP Business</div>
+      <div class="skill-desc">End-to-end sales order processing, inter-departmental coordination, and financial module operations within FMCG enterprise environments.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">02 · Spreadsheet</div>
+      <div class="skill-name">Excel Advanced</div>
+      <div class="skill-desc">Complex formulas, pivot tables, dynamic dashboards, marketing budget trackers, and multi-regional sales consolidation workbooks.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="93"></div></div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">03 · Accounting</div>
+      <div class="skill-name">Accurate System</div>
+      <div class="skill-desc">Bookkeeping, ledger management, transaction documentation, and financial statement preparation using the Accurate Accounting System.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="82"></div></div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">04 · Finance</div>
+      <div class="skill-name">AR &amp; Budget Control</div>
+      <div class="skill-desc">Accounts receivable monitoring, listing fee control, marketing expense proposals, and multi-level budget approval workflow management.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="87"></div></div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">05 · Operations</div>
+      <div class="skill-name">Distributor Coordination</div>
+      <div class="skill-desc">End-to-end MOU lifecycle management, salesman salary claim processing, and cross-functional coordination across Logistics, Finance, and Sales.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">06 · Data</div>
+      <div class="skill-name">Data &amp; Reporting</div>
+      <div class="skill-desc">Multi-dimensional sales data consolidation, operational reporting, compliance documentation, and decision-ready management reporting.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 class="exp-title reveal">Work <em style="font-style:italic;color:var(--copper-light)">Experience</em></h2>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-year">Aug 2025 — Present</div>
+        <div class="exp-company">PT Dali Foods Indonesia<br>FMCG · MT Special Channel<br>&amp; CVS Distribution</div>
+      </div>
+      <div>
+        <div class="exp-role">Sales &amp; Finance Support</div>
+        <p class="exp-desc">Managed end-to-end distributor operations and multi-regional sales support across five territories using SAP Business ERP.</p>
+        <ul class="exp-highlights">
+          <li>Owned full MOU lifecycle — preparation, archiving, SAP registration, and compliance across five regional territories</li>
+          <li>Executed complete sales order management via SAP: input, logistics coordination, invoicing, and payment monitoring</li>
+          <li>Consolidated multi-dimensional sales data: shipments, salesman activity, store coverage, listing fees, and expense proposals</li>
+          <li>Led salesman salary claim coordination between distributors, Sales Support teams, and Finance</li>
+          <li>Supported RSMs in structuring marketing expense proposals with multi-level approval workflows (Head of Strategy → GM → CEO)</li>
+          <li>Managed listing fee cross-checking, recapitulation, approval routing, and store-level execution tracking</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">SAP Business</span><span class="exp-tag">Excel Advanced</span>
+          <span class="exp-tag">MOU Management</span><span class="exp-tag">Budget Control</span>
+          <span class="exp-tag">MT Channel</span><span class="exp-tag">Multi-Region</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-year">Jan 2023 — Aug 2025</div>
+        <div class="exp-company">Sekretariat Pengadilan Pajak<br>Government Institution<br>Tax Court Administration</div>
+      </div>
+      <div>
+        <div class="exp-role">Support Staff — Tax Administration</div>
+        <p class="exp-desc">Administered official tax correspondence and compliance documentation within a government tax court environment.</p>
+        <ul class="exp-highlights">
+          <li>Managed systematic input and recapitulation of official tax correspondence with audit-ready documentation standards</li>
+          <li>Coordinated document distribution between internal departments and external courier services under strict compliance protocols</li>
+          <li>Produced consistent daily and monthly operational reports for supervisors across all administrative functions</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Document Control</span><span class="exp-tag">Tax Administration</span>
+          <span class="exp-tag">Compliance Reporting</span><span class="exp-tag">Government</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-year">Jul 2021 — Jan 2022</div>
+        <div class="exp-company">PT Dealova Indonesia<br>Corporate Accounting<br>Internship</div>
+      </div>
+      <div>
+        <div class="exp-role">Accounting Intern</div>
+        <p class="exp-desc">Supported corporate accounting operations including bookkeeping, financial statement preparation, and transaction documentation.</p>
+        <ul class="exp-highlights">
+          <li>Maintained day-to-day bookkeeping records and assisted in month-end close activities</li>
+          <li>Assisted in compiling financial statements in compliance with applicable accounting standards</li>
+          <li>Classified and input transaction documents into the Accurate Accounting System for full traceability</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Accurate System</span><span class="exp-tag">Bookkeeping</span>
+          <span class="exp-tag">Financial Statements</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="edu-left reveal">
+    <div class="section-label">Education</div>
+    <h2 class="edu-title">Academic <em style="font-style:italic;color:var(--copper-light)">Background</em></h2>
+    <div class="edu-cards">
+      <div class="edu-card">
+        <div class="edu-degree">S1 Accounting</div>
+        <div class="edu-school">Universitas Terbuka · Sep 2023 — Present</div>
+        <div class="edu-gpa">GPA 3.48 · In Progress</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">D3 Accounting</div>
+        <div class="edu-school">Universitas Pamulang · Mar 2019 — Jun 2022</div>
+        <div class="edu-gpa">GPA 3.72 · Graduated</div>
+      </div>
+    </div>
+  </div>
+  <div class="edu-right reveal">
+    <div class="section-label">Certifications &amp; Languages</div>
+    <h2 class="edu-title">Credentials &amp; <em style="font-style:italic;color:var(--copper-light)">Languages</em></h2>
+    <div>
+      <div class="cert-item"><span class="cert-name">Teknisi Akuntansi Pratama Level 3</span><span class="cert-badge">Active</span></div>
+      <div class="cert-item"><span class="cert-name">TOEFL Certificate</span><span class="cert-badge">Certified</span></div>
+      <div class="cert-item"><span class="cert-name">Indonesian</span><span class="cert-badge">Native</span></div>
+      <div class="cert-item"><span class="cert-name">English</span><span class="cert-badge">Intermediate</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-bg">HELLO</div>
+  <div class="contact-label reveal">Get in Touch</div>
+  <h2 class="contact-headline reveal">Let's work<br><em>together.</em></h2>
+  <p class="contact-sub reveal">Open to finance, accounting, administrative &amp; operations roles.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:rahmawatisuci44@gmail.com" class="contact-link primary">Send Email</a>
+    <a href="https://www.linkedin.com/in/suci-rahmawati-4b641b1a0?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="contact-link" target="_blank">LinkedIn</a>
+    <a href="https://drive.google.com/file/d/1xWplHrnqltyMkNQWzXEDnxDgu24eg-ze/view?usp=drivesdk" class="contact-link" target="_blank">Download CV</a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2025 Suci Rahmawati · All rights reserved</span>
+  <span class="footer-made">Built with HTML · Hosted on GitHub Pages</span>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,.skill-item,.exp-item,.edu-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(2.5)';
+    ring.style.transform='translate(-50%,-50%) scale(1.5)'; ring.style.opacity='1';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.transform='translate(-50%,-50%) scale(1)'; ring.style.opacity='0.5';
+  });
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*70);});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.skill-bar').forEach(bar=>{
+  new IntersectionObserver(([e])=>{
+    if(e.isIntersecting) setTimeout(()=>bar.style.width=bar.dataset.width+'%',300);
+  },{threshold:0.5}).observe(bar);
+});
+</script>
+</body>
+</html>
